@@ -5,7 +5,12 @@ WORK=${WORK:-/content}
 SAVE_ROOT=${SAVE_ROOT:-/content/drive/MyDrive/lf2-touchup}
 mkdir -p "$WORK"; cd "$WORK"
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
-if [ ! -f "$WORK/SETUP_DONE" ]; then
+TF_PIN=$(grep -o 'transformers==[0-9.]*' "$HERE/colab_setup.sh" | cut -d= -f3)
+setup_ok() {
+  [ -f "$WORK/SETUP_DONE" ] && python3 -I -c "import torch, safetensors, tokenizers, transformers as t; assert t.__version__ == '$TF_PIN', t.__version__" >/dev/null 2>&1
+}
+if ! setup_ok; then
+  rm -f "$WORK/vela3-fast/vela3_encoder.py"
   WORK="$WORK" bash "$HERE/colab_setup.sh" | tail -2
   touch "$WORK/SETUP_DONE"
 fi
@@ -33,14 +38,14 @@ HEAD="--head head-train --head-dev head-val --head-per-step 16 --head-mix ${HEAD
 for ARM in ${ARMS:-plain plain-head}; do
   case "$ARM" in
     plain) EXTRA="" ;;
-    plain-head) EXTRA="$HEAD" ;;
-    loop-head) EXTRA="$HEAD --loop 9,17,2 --loop-ks 1,2,3,4" ;;
+    plain-head) EXTRA="$HEAD --no-step0-eval" ;;
+    loop-head) EXTRA="$HEAD --no-step0-eval --loop 9,17,2 --loop-ks 1,2,3,4" ;;
     *) echo "ERROR: unknown arm $ARM" >&2; exit 1 ;;
   esac
   ARM_DRIVE="$DRIVE/$ARM"; mkdir -p "$ARM_DRIVE"
   [ -f "$ARM_DRIVE/DONE" ] && { echo "skip $ARM (DONE)"; continue; }
   LOG="$WORK/t-$TAG-$ARM.log"
-  rm -f "$ARM_DRIVE/FAILED"
+  rm -f "$ARM_DRIVE/FAILED" "$ARM_DRIVE/GATES_FAILED"
   fail_arm() {
     echo "=== arm $ARM FAILED $(date -u +%FT%TZ) ===" | tee -a "$LOG" >&2
     tail -n 80 "$LOG" > "$ARM_DRIVE/FAILED" 2>/dev/null || true
@@ -54,7 +59,7 @@ for ARM in ${ARMS:-plain plain-head}; do
       --facts "$D/facts" --facts-schedule "0:20:0.40,350:10:0.10" --fact-denominator own \
       --flips flips-train-all --flips-dev flips-dev-all --flips-per-step 16 --flip-weight 0.5 --flip-loss push_down \
       --held-out "" --select-skip "" \
-      --brier 0.5 --numbers shown --pick touchup --blunder-files val_prior \
+      --brier 0.5 --numbers shown --pick touchup --tie-band 0.05 --keep-evals --blunder-files val_prior \
       --clash-probes clash-probes --multifact-probes multifact-probes \
       $STEPS --lr-schedule cosine --min-lr-ratio 0.1 \
       --lr 8e-6 --head-lr 2e-4 --batch 32 --token-budget 16384 \
@@ -68,7 +73,7 @@ for ARM in ${ARMS:-plain plain-head}; do
     [ -s "$ARM_DRIVE/resume.pt" ] || { echo "smoke: no resume.pt after step 10" >> "$LOG"; fail_arm; }
     train || fail_arm
     grep -q '"event": "stop_at"' "$LOG" && grep -q '"event": "final"' "$LOG" || { echo "smoke: stop/resume not both seen" >> "$LOG"; fail_arm; }
-    grep -E '"event": "(start|train|eval_head|eval_flips|probe_score|select_score|stop_at|final)"' "$LOG" | cut -c1-900 > "$ARM_DRIVE/smoke.txt"
+    grep -E '"event": "(start|train|eval_head|eval_head_full|eval_flips|probe_score|select_score|saved|stop_at|resumed|checkpoint_pick|final)"' "$LOG" | cut -c1-900 > "$ARM_DRIVE/smoke.txt"
   else
     train || fail_arm
   fi
@@ -93,6 +98,10 @@ else:
 DecisionEncoder.load(d, device="cpu")
 print(f"verified {arm}: served without the head, loop={lp}")
 PY
+  if [ "$(python3 -I -c "import json, sys; print(json.load(open(sys.argv[1], encoding='utf8')).get('gates_passed'))" "$WORK/t-$ARM-bf16/best_meta.json")" != "True" ]; then
+    touch "$WORK/t-$ARM-bf16/GATES_FAILED" "$ARM_DRIVE/GATES_FAILED"
+    echo "=== arm $ARM: NO CHECKPOINT PASSED THE GATES; exported for analysis only (GATES_FAILED) ===" | tee -a "$LOG" >&2
+  fi
   cp "$LOG" "$WORK/t-$ARM-bf16/train.log"; cp "$WORK/t-$TAG-$ARM/log.jsonl" "$WORK/t-$ARM-bf16/log.jsonl"
   for f in slice-report.json slice-report.md; do [ -f "$WORK/t-$TAG-$ARM/$f" ] && cp "$WORK/t-$TAG-$ARM/$f" "$WORK/t-$ARM-bf16/"; done
   rm -rf "$DRIVE/t-$ARM-bf16"; cp -r "$WORK/t-$ARM-bf16" "$DRIVE/t-$ARM-bf16"
