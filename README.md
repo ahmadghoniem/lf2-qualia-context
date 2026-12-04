@@ -21,13 +21,13 @@ Training mixes four streams in every step:
 ## What is here
 | Folder | Holds |
 |---|---|
-| `docs/` | The settled facts and plans. Read in this order: `LEDGER.md`, `touchup-plan.md`, `cleanup-1204.md`, `council-research.md`, `clashes/open-issues.md`, `clashes/engine-proofs.md`, `reference/comment-facts.md`; `housekeeping-1202.md` holds each fix with its check, `PLAN.md` section 1 the ask house rules |
+| `docs/` | The settled facts and plans; start with `docs/AGENTS.md`. Read in this order: `LEDGER.md` (the ask house rules at its end), `touchup-plan.md`, `cleanup-1204.md`, `council-research.md`, `clashes/open-issues.md`, `clashes/engine-proofs.md`, `reference/comment-facts.md`. Cites into `archive/` point at history kept on the laptop only |
 | `game/src/` | The harness source: how the state and the menu text are written (`state/`, `executor/policies.mjs`), the move and frame data readers (`lf2data/`) |
 | `game/build/` | The frame tables parsed from the game files (every fighter's frames, moves and objects); this is all of the game the code needs |
 | `game/AGENTS.md` | The harness's own guide |
-| `train/` | The trainer (`train_r4.py`), encoder (`vela3_encoder.py`), sealed-file guard (`sealed_lock.py`), bf16 export (`to_bf16.py`) and the Colab launcher and setup (`colab_touchup.sh`, `colab_setup.sh`), which show the exact flags of the current run |
+| `train/` | The trainer (`train_r4.py`), encoder (`vela3_encoder.py`), sealed-file guard (`sealed_lock.py` with `sealed_digests.txt`), bf16 export (`to_bf16.py`) and the launcher and setup (`colab_touchup.sh`, `colab_setup.sh`), which hold the exact flags of the current run |
 
-The training data is not in this repo; it comes as a separate archive (`data-t3`, without the sealed holdout).
+The training data is not in this repo; it comes as a separate archive (`data-t4`, without the sealed holdout).
 The game itself, the recorded game logs and the sealed holdout stay on the laptop.
 
 ## Rules
@@ -43,6 +43,11 @@ The game itself, the recorded game logs and the sealed holdout stay on the lapto
 
 ## The current run
 `docs/touchup-plan.md` holds the run and its bar; `train/colab_touchup.sh` holds its exact flags (arms `plain` and
-`plain-head`, 600 steps, head mix 2/1/5/8). Open before launch, in `docs/council-research.md` and Neon's review: whether
-the checkpoint pick gets its probe files (without them it ranks checkpoints on 215 val rows), eval cadence 100 or 150,
-and whether the defensive-credit rows (R2) join this run.
+`plain-head`, 600 steps, eval and save every 100, head mix 2/1/5/8, checkpoint pick on the clash and multi-fact probe
+files described in `docs/d9-probes.md`).
+
+To run it here: put `qualia-data-data-t4.tgz` in a work folder, then
+`WORK=<work folder> SAVE_ROOT=<persistent folder> SMOKE=1 bash train/colab_touchup.sh` (20 steps, stops at 10 and
+resumes, exports bf16 and checks the served model has no head), then the same without `SMOKE=1` for the run. Saves go
+to `$SAVE_ROOT/<build>-<manifest hash>/<smoke|run>/<arm>`; a rerun resumes from `resume.pt` there and refuses if any
+setting or data file changed. Bring back `t-plain-bf16` and `t-plain-head-bf16` with their logs.
