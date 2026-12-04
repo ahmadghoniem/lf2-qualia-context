@@ -1,0 +1,431 @@
+{
+  "100": {
+    "id": 100,
+    "name": "weapon0",
+    "type": 1,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 40,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 40
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 40
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 50
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 70,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 50
+      }
+    },
+    "weaponHp": 200,
+    "dropHurt": 35
+  },
+  "101": {
+    "id": 101,
+    "name": "weapon2",
+    "type": 1,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 60,
+        "injury": 45,
+        "effect": 1
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 60,
+        "injury": 45,
+        "effect": 1
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 60,
+        "injury": 55,
+        "effect": 1
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 70,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 55,
+        "effect": 1
+      }
+    },
+    "weaponHp": 200,
+    "dropHurt": 35
+  },
+  "120": {
+    "id": 120,
+    "name": "weapon4",
+    "type": 1,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 40,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 45,
+        "effect": 1
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 45,
+        "effect": 1
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 55,
+        "effect": 1
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 70,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 55,
+        "effect": 1
+      }
+    },
+    "weaponHp": 200,
+    "dropHurt": 35
+  },
+  "121": {
+    "id": 121,
+    "name": "weapon5",
+    "type": 4,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 40,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 40
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 60
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 85
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 70,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 100
+      }
+    },
+    "weaponHp": 750,
+    "dropHurt": 48
+  },
+  "122": {
+    "id": 122,
+    "name": "weapon6",
+    "type": 6,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 40,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 40
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 60
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 85
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 70,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 100
+      }
+    },
+    "weaponHp": 450,
+    "dropHurt": 35
+  },
+  "124": {
+    "id": 124,
+    "name": "weapon9",
+    "type": 1,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 40,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 45,
+        "effect": 1
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 45,
+        "effect": 1
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 55,
+        "effect": 1
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 70,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 55,
+        "effect": 1
+      }
+    },
+    "weaponHp": 200,
+    "dropHurt": 35
+  },
+  "201": {
+    "id": 201,
+    "name": "henry_arrow1",
+    "type": 1,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 60,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 30,
+        "effect": 1
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 60,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 30,
+        "effect": 1
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 60,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 30,
+        "effect": 1
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 60,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 30,
+        "effect": 1
+      }
+    },
+    "weaponHp": 1000,
+    "dropHurt": 70
+  },
+  "202": {
+    "id": 202,
+    "name": "rudolf_weapon",
+    "type": 1,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 20,
+        "vrest": 10,
+        "bdefend": 12,
+        "injury": 30,
+        "effect": 1
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 20,
+        "vrest": 10,
+        "bdefend": 12,
+        "injury": 30,
+        "effect": 1
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 20,
+        "vrest": 10,
+        "bdefend": 12,
+        "injury": 30,
+        "effect": 1
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 60,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 30,
+        "effect": 1
+      }
+    },
+    "weaponHp": 1000,
+    "dropHurt": 70
+  },
+  "213": {
+    "id": 213,
+    "name": "weapon7",
+    "type": 1,
+    "attacks": {
+      "normal": {
+        "entry": 1,
+        "attack": "normal",
+        "dvx": 2,
+        "fall": 40,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 30,
+        "effect": 3
+      },
+      "jump": {
+        "entry": 2,
+        "attack": "jump",
+        "dvx": 7,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 30,
+        "effect": 3
+      },
+      "run": {
+        "entry": 3,
+        "attack": "run",
+        "dvx": 10,
+        "fall": 70,
+        "vrest": 10,
+        "bdefend": 16,
+        "injury": 40,
+        "effect": 3
+      },
+      "dash": {
+        "entry": 4,
+        "attack": "dash",
+        "dvx": 12,
+        "fall": 70,
+        "vrest": 20,
+        "bdefend": 60,
+        "injury": 40,
+        "effect": 3
+      }
+    },
+    "weaponHp": 200,
+    "dropHurt": 35
+  }
+}

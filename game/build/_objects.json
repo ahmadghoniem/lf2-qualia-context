@@ -1,0 +1,522 @@
+{
+  "0": {
+    "name": "Template",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "1": {
+    "name": "Deep",
+    "type": 0,
+    "damage": 78,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "2": {
+    "name": "John",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "4": {
+    "name": "Henry",
+    "type": 0,
+    "damage": 45,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "5": {
+    "name": "Rudolf",
+    "type": 0,
+    "damage": 75,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "6": {
+    "name": "Louis",
+    "type": 0,
+    "damage": 80,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "7": {
+    "name": "Firen",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "8": {
+    "name": "Freeze",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "9": {
+    "name": "Dennis",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "10": {
+    "name": "Woody",
+    "type": 0,
+    "damage": 85,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "11": {
+    "name": "Davis",
+    "type": 0,
+    "damage": 85,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "30": {
+    "name": "Bandit",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "31": {
+    "name": "Hunter",
+    "type": 0,
+    "damage": 45,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "32": {
+    "name": "Mark",
+    "type": 0,
+    "damage": 80,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "33": {
+    "name": "Jack",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "34": {
+    "name": "Sorcerer",
+    "type": 0,
+    "damage": 45,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "35": {
+    "name": "Monk",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "36": {
+    "name": "Jan",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "37": {
+    "name": "Knight",
+    "type": 0,
+    "damage": 60,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "38": {
+    "name": "Bat",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "39": {
+    "name": "Justin",
+    "type": 0,
+    "damage": 70,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "50": {
+    "name": "LouisEX",
+    "type": 0,
+    "damage": 85,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "51": {
+    "name": "Firzen",
+    "type": 0,
+    "damage": 90,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "52": {
+    "name": "Julian",
+    "type": 0,
+    "damage": 90,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "100": {
+    "name": "weapon0",
+    "type": 1,
+    "damage": 85,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "101": {
+    "name": "weapon2",
+    "type": 1,
+    "damage": 55,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "120": {
+    "name": "weapon4",
+    "type": 1,
+    "damage": 55,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "121": {
+    "name": "weapon5",
+    "type": 4,
+    "damage": 35,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "122": {
+    "name": "weapon6",
+    "type": 6,
+    "damage": 30,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "123": {
+    "name": "weapon8",
+    "type": 6,
+    "damage": 30,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "124": {
+    "name": "weapon9",
+    "type": 1,
+    "damage": 55,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "150": {
+    "name": "weapon1",
+    "type": 2,
+    "damage": 60,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "151": {
+    "name": "weapon3",
+    "type": 2,
+    "damage": 60,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "200": {
+    "name": "john_ball",
+    "type": 3,
+    "damage": 55,
+    "travels": true,
+    "heals": true,
+    "element": null
+  },
+  "201": {
+    "name": "henry_arrow1",
+    "type": 1,
+    "damage": 70,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "202": {
+    "name": "rudolf_weapon",
+    "type": 1,
+    "damage": 25,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "203": {
+    "name": "deep_ball",
+    "type": 3,
+    "damage": 55,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "204": {
+    "name": "henry_wind",
+    "type": 3,
+    "damage": 80,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "205": {
+    "name": "dennis_ball",
+    "type": 3,
+    "damage": 30,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "206": {
+    "name": "woody_ball",
+    "type": 3,
+    "damage": 45,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "207": {
+    "name": "davis_ball",
+    "type": 3,
+    "damage": 30,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "208": {
+    "name": "henry_arrow2",
+    "type": 3,
+    "damage": 50,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "209": {
+    "name": "freeze_ball",
+    "type": 3,
+    "damage": 45,
+    "travels": true,
+    "heals": false,
+    "element": "ice"
+  },
+  "210": {
+    "name": "firen_ball",
+    "type": 3,
+    "damage": 45,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "211": {
+    "name": "firen_flame",
+    "type": 3,
+    "damage": 125,
+    "travels": true,
+    "heals": false,
+    "element": "fire"
+  },
+  "212": {
+    "name": "freeze_column",
+    "type": 3,
+    "damage": 60,
+    "travels": true,
+    "heals": false,
+    "element": "ice"
+  },
+  "213": {
+    "name": "weapon7",
+    "type": 1,
+    "damage": 40,
+    "travels": false,
+    "heals": false,
+    "element": "ice"
+  },
+  "214": {
+    "name": "john_biscuit",
+    "type": 3,
+    "damage": 50,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "215": {
+    "name": "dennis_chase",
+    "type": 3,
+    "damage": 65,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "216": {
+    "name": "jack_ball",
+    "type": 3,
+    "damage": 45,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "217": {
+    "name": "weapon10",
+    "type": 2,
+    "damage": 60,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "218": {
+    "name": "weapon11",
+    "type": 2,
+    "damage": 60,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "219": {
+    "name": "jan_chaseh",
+    "type": 3,
+    "damage": 0,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "220": {
+    "name": "jan_chase",
+    "type": 3,
+    "damage": 40,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "221": {
+    "name": "firzen_chasef",
+    "type": 3,
+    "damage": 40,
+    "travels": false,
+    "heals": false,
+    "element": "fire"
+  },
+  "222": {
+    "name": "firzen_chasei",
+    "type": 3,
+    "damage": 40,
+    "travels": false,
+    "heals": false,
+    "element": "ice"
+  },
+  "223": {
+    "name": "firzen_ball",
+    "type": 3,
+    "damage": 135,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "224": {
+    "name": "bat_ball",
+    "type": 3,
+    "damage": 40,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "225": {
+    "name": "bat_chase",
+    "type": 3,
+    "damage": 30,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "226": {
+    "name": "justin_ball",
+    "type": 3,
+    "damage": 40,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "228": {
+    "name": "julian_ball",
+    "type": 3,
+    "damage": 45,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "229": {
+    "name": "julian_ball2",
+    "type": 3,
+    "damage": 135,
+    "travels": true,
+    "heals": false,
+    "element": null
+  },
+  "300": {
+    "name": "criminal",
+    "type": 5,
+    "damage": 0,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "998": {
+    "name": "etc",
+    "type": 5,
+    "damage": 0,
+    "travels": false,
+    "heals": false,
+    "element": null
+  },
+  "999": {
+    "name": "broken_weapon",
+    "type": 5,
+    "damage": 0,
+    "travels": false,
+    "heals": false,
+    "element": null
+  }
+}

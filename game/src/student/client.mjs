@@ -1,0 +1,257 @@
+
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+const STUDENT = { baseURL: process.env.STUDENT_URL ?? 'http://127.0.0.1:8090', model: 'vela3-student', deadlineMs: 300,
+  budget: { perMinute: 60000, burst: 1000, file: 'student-budget.json' } };
+
+
+class StudentError extends Error {
+  constructor(message, options) {
+    super(message, options);
+    this.name = new.target.name;
+  }
+}
+
+const isRecord = (v) => typeof v === 'object' && v !== null;
+
+function extractMessage(body) {
+  if (typeof body === 'string') return body || undefined;
+  if (!isRecord(body)) return undefined;
+  const { error, message, detail } = body;
+  if (typeof error === 'string') return error;
+  if (isRecord(error) && typeof error.message === 'string') return error.message;
+  if (typeof message === 'string') return message;
+  if (typeof detail === 'string') return detail;
+  if (isRecord(detail) && typeof detail.message === 'string') return detail.message;
+  if (Array.isArray(detail)) return describeValidationErrors(detail);
+  return undefined;
+}
+
+function describeValidationErrors(errors) {
+  const parts = errors.flatMap((e) => {
+    if (!isRecord(e) || typeof e.msg !== 'string') return [];
+    const loc = Array.isArray(e.loc) ? e.loc.filter((x) => x !== 'body').join('.') : '';
+    return [loc ? `${loc}: ${e.msg}` : e.msg];
+  });
+  return parts.length > 0 ? parts.join('; ') : undefined;
+}
+
+class APIError extends StudentError {
+  constructor(status, body, headers, message) {
+    super(message ?? APIError.describe(status, body));
+    this.status = status;
+    this.body = body;
+    this.headers = headers;
+    this.requestId = (isRecord(body) && body.request_id) || headers?.get('x-request-id') || undefined;
+  }
+
+  static describe(status, body) {
+    const detail = extractMessage(body);
+    if (detail) return `${status} ${detail}`;
+    if (body === undefined) return `${status} status code (no body)`;
+    const raw = typeof body === 'string' ? body : JSON.stringify(body);
+    return `${status} ${raw.length > 200 ? `${raw.slice(0, 200)}…` : raw}`;
+  }
+
+  static fromResponse(status, body, headers) {
+    if (status === 422) return new UnprocessableEntityError(status, body, headers);
+    if (status === 429) return new RateLimitError(status, body, headers);
+    if (status >= 500) return new ServerError(status, body, headers);
+    return new APIError(status, body, headers);
+  }
+
+  get retryable() {
+    return this.status === 408 || this.status === 429 || this.status >= 500;
+  }
+}
+
+class UnprocessableEntityError extends APIError {}
+class ServerError extends APIError {}
+class RateLimitError extends APIError {
+  get retryAfterMs() { return parseRetryAfter(this.headers); }
+}
+
+class DeadlineExceeded extends StudentError {
+  constructor(ms) {
+    super(`no answer within ${ms}ms`);
+    this.deadlineMs = ms;
+  }
+}
+
+function parseRetryAfter(headers, now = Date.now()) {
+  if (!headers) return undefined;
+  const ms = Number(headers.get('retry-after-ms'));
+  if (headers.has('retry-after-ms') && Number.isFinite(ms) && ms >= 0) return ms;
+  const raw = headers.get('retry-after');
+  if (raw === null || raw === undefined) return undefined;
+  const seconds = Number(raw);
+  if (Number.isFinite(seconds)) return seconds >= 0 ? seconds * 1000 : undefined;
+  const date = Date.parse(raw);
+  return Number.isNaN(date) ? undefined : Math.max(0, date - now);
+}
+
+
+function createBudget({ perMinute, burst, file }, now = Date.now) {
+  const load = () => {
+    try {
+      const s = existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : null;
+      if (s && Number.isFinite(s.tokens) && Number.isFinite(s.at)) return s;
+    } catch {   }
+    return { tokens: burst, at: now(), blockedUntil: 0 };
+  };
+  const refill = (s) => {
+    const t = now();
+    return { tokens: Math.min(burst, s.tokens + (Math.max(0, t - s.at) * perMinute) / 60000), at: t,
+      blockedUntil: s.blockedUntil ?? 0 };
+  };
+  const save = (s) => { try { writeFileSync(file, JSON.stringify(s)); } catch {   } };
+  let state = load();
+
+  return {
+    readyInMs() {
+      state = refill(load());
+      const short = state.tokens >= 1 ? 0 : Math.ceil(((1 - state.tokens) * 60000) / perMinute);
+      return Math.max(short, state.blockedUntil - state.at);
+    },
+    take() {
+      state = refill(load());
+      if (state.tokens < 1 || state.at < state.blockedUntil) return false;
+      state.tokens -= 1;
+      save(state);
+      return true;
+    },
+    block(ms) {
+      state = refill(load());
+      state.blockedUntil = Math.max(state.blockedUntil, state.at + ms);
+      save(state);
+    },
+  };
+}
+
+
+export function createClient({
+  baseURL = STUDENT.baseURL,
+  model = process.env.STUDENT_MODEL ?? STUDENT.model,
+  deadlineMs = STUDENT.deadlineMs,
+  fetchImpl = globalThis.fetch,
+  budget = createBudget({ ...STUDENT.budget, file: process.env.STUDENT_BUDGET_FILE ?? join(tmpdir(), STUDENT.budget.file) }),
+} = {}) {
+  const url = `${baseURL.replace(/\/+$/, '')}/v1/systemone`;
+  const headers = {
+    Accept: 'application/json',
+    'Content-Type': 'application/json',
+    'User-Agent': 'jev-harness/0.1 (from typesafe-sdk/0.6.0)',
+  };
+
+  const usage = { calls: 0, misses: 0, errors: 0, budgetWaits: 0, models: {} };
+
+  async function post(body, ms, signal) {
+    const timeout = AbortSignal.timeout(ms);
+    const abort = signal ? AbortSignal.any([timeout, signal]) : timeout;
+    const started = performance.now();
+
+    let res;
+    try {
+      res = await fetchImpl(url, { method: 'POST', headers, body: JSON.stringify(body), signal: abort, keepalive: true });
+    } catch (err) {
+      if (timeout.aborted) throw new DeadlineExceeded(ms);
+      throw err;
+    }
+
+    const text = await res.text();
+    const raw = text.length === 0 ? undefined : safeJson(text);
+    if (!res.ok) {
+      const err = APIError.fromResponse(res.status, raw, res.headers);
+      if (err instanceof RateLimitError) budget.block(err.retryAfterMs ?? 1000);
+      throw err;
+    }
+
+    usage.calls++;
+    if (raw?.model) usage.models[raw.model] = (usage.models[raw.model] ?? 0) + 1;
+    return { ...raw, latencyMs: Math.round(performance.now() - started),
+      requestId: raw?.request_id ?? res.headers.get('x-request-id') ?? undefined };
+  }
+
+  async function spend() {
+    while (!budget.take()) await sleep(Math.max(50, budget.readyInMs()));
+  }
+
+  async function whenReady() {
+    for (let ms; (ms = budget.readyInMs()) > 0;) await sleep(ms);
+  }
+
+  return {
+    usage,
+    model,
+    audience: 'student',
+
+    readyInMs: () => budget.readyInMs(),
+    whenReady,
+
+    async warm() {
+      await this.whenReady();
+      const t0 = performance.now();
+      await this.ask({ state: 'Connection check before a match.', deadlineMs: 5000,
+        questions: { ready: { type: 'noul', instructions: 'Is this a connection check?',
+          criteria: { true: 'Yes.', false: 'No.' } } } });
+      return Math.round(performance.now() - t0);
+    },
+
+    async ask({ state, questions, deadlineMs: ms = deadlineMs, signal, onMiss } = {}) {
+      validateQuestions(questions);
+      if (!budget.take()) {
+        usage.budgetWaits++;
+        onMiss?.({ kind: 'budget', readyInMs: budget.readyInMs() });
+        return null;
+      }
+      try {
+        return await post({ model, state, questions }, ms, signal);
+      } catch (err) {
+        if (err instanceof DeadlineExceeded) { usage.misses++; onMiss?.({ kind: 'deadline', deadlineMs: ms }); return null; }
+        if (err instanceof APIError && err.retryable) { usage.errors++; onMiss?.(describeMiss(err)); return null; }
+        if (err?.name === 'AbortError') { onMiss?.({ kind: 'aborted' }); return null; }
+        if (err instanceof APIError) throw err;
+        usage.errors++;
+        onMiss?.({ kind: 'network', message: String(err?.cause?.code ?? err?.message ?? err).slice(0, 200) });
+        return null;
+      }
+    },
+
+    async replay({ state, questions, maxRetries = 3, deadlineMs: ms = 30000 } = {}) {
+      validateQuestions(questions);
+      for (let attempt = 0; ; attempt++) {
+        await spend();
+        try {
+          return await post({ model, state, questions }, ms);
+        } catch (err) {
+          const retryable = err instanceof DeadlineExceeded || (err instanceof APIError && err.retryable);
+          if (!retryable || attempt >= maxRetries) throw err;
+          const after = err instanceof RateLimitError ? err.retryAfterMs : undefined;
+          await sleep(after ?? Math.min(500 * 2 ** attempt, 5000));
+        }
+      }
+    },
+  };
+}
+
+function describeMiss(err) {
+  const error = isRecord(err.body) && isRecord(err.body.error) ? err.body.error : {};
+  return { kind: 'status', status: err.status, type: error.type ?? error.code ?? null,
+    message: String(error.message ?? err.message).slice(0, 200), retryAfterMs: parseRetryAfter(err.headers) ?? null,
+    requestId: err.requestId ?? null };
+}
+
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+const safeJson = (text) => { try { return JSON.parse(text); } catch { return text; } };
+
+
+function validateQuestions(questions) {
+  if (!questions || Object.keys(questions).length === 0) throw new StudentError('at least one question is required');
+  for (const [name, q] of Object.entries(questions)) {
+    if (q.type !== 'score') continue;
+    if (!Array.isArray(q.criteria)) throw new StudentError(`score question "${name}" needs a list of criteria`);
+    if (q.criteria.length < 2) throw new StudentError(`score question "${name}" has ${q.criteria.length} criteria; at least two are required`);
+  }
+}

@@ -1,0 +1,522 @@
+[
+  {
+    "file": "bandit",
+    "character": "Bandit",
+    "id": 30,
+    "type": 0,
+    "frames": 154,
+    "wsl": 0
+  },
+  {
+    "file": "bat",
+    "character": "Bat",
+    "id": 38,
+    "type": 0,
+    "frames": 176,
+    "wsl": 0
+  },
+  {
+    "file": "bat_ball",
+    "character": "bat_ball",
+    "id": 224,
+    "type": 3,
+    "frames": 16,
+    "wsl": 0
+  },
+  {
+    "file": "bat_chase",
+    "character": "bat_chase",
+    "id": 225,
+    "type": 3,
+    "frames": 17,
+    "wsl": 0
+  },
+  {
+    "file": "broken_weapon",
+    "character": "broken_weapon",
+    "id": 999,
+    "type": 5,
+    "frames": 106,
+    "wsl": 0
+  },
+  {
+    "file": "criminal",
+    "character": "criminal",
+    "id": 300,
+    "type": 5,
+    "frames": 43,
+    "wsl": 0
+  },
+  {
+    "file": "davis",
+    "character": "Davis",
+    "id": 11,
+    "type": 0,
+    "frames": 222,
+    "wsl": 0
+  },
+  {
+    "file": "davis_ball",
+    "character": "davis_ball",
+    "id": 207,
+    "type": 3,
+    "frames": 45,
+    "wsl": 0
+  },
+  {
+    "file": "deep",
+    "character": "Deep",
+    "id": 1,
+    "type": 0,
+    "frames": 215,
+    "wsl": 0
+  },
+  {
+    "file": "deep_ball",
+    "character": "deep_ball",
+    "id": 203,
+    "type": 3,
+    "frames": 21,
+    "wsl": 0
+  },
+  {
+    "file": "dennis",
+    "character": "Dennis",
+    "id": 9,
+    "type": 0,
+    "frames": 215,
+    "wsl": 0
+  },
+  {
+    "file": "dennis_ball",
+    "character": "dennis_ball",
+    "id": 205,
+    "type": 3,
+    "frames": 33,
+    "wsl": 0
+  },
+  {
+    "file": "dennis_chase",
+    "character": "dennis_chase",
+    "id": 215,
+    "type": 3,
+    "frames": 21,
+    "wsl": 0
+  },
+  {
+    "file": "etc",
+    "character": "etc",
+    "id": 998,
+    "type": 5,
+    "frames": 9,
+    "wsl": 0
+  },
+  {
+    "file": "firen",
+    "character": "Firen",
+    "id": 7,
+    "type": 0,
+    "frames": 199,
+    "wsl": 0
+  },
+  {
+    "file": "firen_ball",
+    "character": "firen_ball",
+    "id": 210,
+    "type": 3,
+    "frames": 21,
+    "wsl": 0
+  },
+  {
+    "file": "firen_flame",
+    "character": "firen_flame",
+    "id": 211,
+    "type": 3,
+    "frames": 50,
+    "wsl": 0
+  },
+  {
+    "file": "firzen",
+    "character": "Firzen",
+    "id": 51,
+    "type": 0,
+    "frames": 177,
+    "wsl": 0
+  },
+  {
+    "file": "firzen_ball",
+    "character": "firzen_ball",
+    "id": 223,
+    "type": 3,
+    "frames": 16,
+    "wsl": 0
+  },
+  {
+    "file": "firzen_chasef",
+    "character": "firzen_chasef",
+    "id": 221,
+    "type": 3,
+    "frames": 39,
+    "wsl": 0
+  },
+  {
+    "file": "firzen_chasei",
+    "character": "firzen_chasei",
+    "id": 222,
+    "type": 3,
+    "frames": 24,
+    "wsl": 0
+  },
+  {
+    "file": "freeze",
+    "character": "Freeze",
+    "id": 8,
+    "type": 0,
+    "frames": 184,
+    "wsl": 0
+  },
+  {
+    "file": "freeze_ball",
+    "character": "freeze_ball",
+    "id": 209,
+    "type": 3,
+    "frames": 22,
+    "wsl": 0
+  },
+  {
+    "file": "freeze_column",
+    "character": "freeze_column",
+    "id": 212,
+    "type": 3,
+    "frames": 48,
+    "wsl": 0
+  },
+  {
+    "file": "henry",
+    "character": "Henry",
+    "id": 4,
+    "type": 0,
+    "frames": 193,
+    "wsl": 0
+  },
+  {
+    "file": "henry_arrow1",
+    "character": "henry_arrow1",
+    "id": 201,
+    "type": 1,
+    "frames": 79,
+    "wsl": 4
+  },
+  {
+    "file": "henry_arrow2",
+    "character": "henry_arrow2",
+    "id": 208,
+    "type": 3,
+    "frames": 22,
+    "wsl": 0
+  },
+  {
+    "file": "henry_wind",
+    "character": "henry_wind",
+    "id": 204,
+    "type": 3,
+    "frames": 64,
+    "wsl": 0
+  },
+  {
+    "file": "hunter",
+    "character": "Hunter",
+    "id": 31,
+    "type": 0,
+    "frames": 163,
+    "wsl": 0
+  },
+  {
+    "file": "jack",
+    "character": "Jack",
+    "id": 33,
+    "type": 0,
+    "frames": 172,
+    "wsl": 0
+  },
+  {
+    "file": "jack_ball",
+    "character": "jack_ball",
+    "id": 216,
+    "type": 3,
+    "frames": 14,
+    "wsl": 0
+  },
+  {
+    "file": "jan",
+    "character": "Jan",
+    "id": 36,
+    "type": 0,
+    "frames": 185,
+    "wsl": 0
+  },
+  {
+    "file": "jan_chase",
+    "character": "jan_chase",
+    "id": 220,
+    "type": 3,
+    "frames": 24,
+    "wsl": 0
+  },
+  {
+    "file": "jan_chaseh",
+    "character": "jan_chaseh",
+    "id": 219,
+    "type": 3,
+    "frames": 29,
+    "wsl": 0
+  },
+  {
+    "file": "john",
+    "character": "John",
+    "id": 2,
+    "type": 0,
+    "frames": 199,
+    "wsl": 0
+  },
+  {
+    "file": "john_ball",
+    "character": "john_ball",
+    "id": 200,
+    "type": 3,
+    "frames": 44,
+    "wsl": 0
+  },
+  {
+    "file": "john_biscuit",
+    "character": "john_biscuit",
+    "id": 214,
+    "type": 3,
+    "frames": 25,
+    "wsl": 0
+  },
+  {
+    "file": "julian",
+    "character": "Julian",
+    "id": 52,
+    "type": 0,
+    "frames": 206,
+    "wsl": 0
+  },
+  {
+    "file": "julian_ball",
+    "character": "julian_ball",
+    "id": 228,
+    "type": 3,
+    "frames": 33,
+    "wsl": 0
+  },
+  {
+    "file": "julian_ball2",
+    "character": "julian_ball2",
+    "id": 229,
+    "type": 3,
+    "frames": 39,
+    "wsl": 0
+  },
+  {
+    "file": "justin",
+    "character": "Justin",
+    "id": 39,
+    "type": 0,
+    "frames": 158,
+    "wsl": 0
+  },
+  {
+    "file": "justin_ball",
+    "character": "justin_ball",
+    "id": 226,
+    "type": 3,
+    "frames": 17,
+    "wsl": 0
+  },
+  {
+    "file": "knight",
+    "character": "Knight",
+    "id": 37,
+    "type": 0,
+    "frames": 150,
+    "wsl": 0
+  },
+  {
+    "file": "louis",
+    "character": "Louis",
+    "id": 6,
+    "type": 0,
+    "frames": 222,
+    "wsl": 0
+  },
+  {
+    "file": "louisEX",
+    "character": "LouisEX",
+    "id": 50,
+    "type": 0,
+    "frames": 176,
+    "wsl": 0
+  },
+  {
+    "file": "mark",
+    "character": "Mark",
+    "id": 32,
+    "type": 0,
+    "frames": 165,
+    "wsl": 0
+  },
+  {
+    "file": "monk",
+    "character": "Monk",
+    "id": 35,
+    "type": 0,
+    "frames": 164,
+    "wsl": 0
+  },
+  {
+    "file": "rudolf",
+    "character": "Rudolf",
+    "id": 5,
+    "type": 0,
+    "frames": 221,
+    "wsl": 0
+  },
+  {
+    "file": "rudolf_weapon",
+    "character": "rudolf_weapon",
+    "id": 202,
+    "type": 1,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "sorcerer",
+    "character": "Sorcerer",
+    "id": 34,
+    "type": 0,
+    "frames": 186,
+    "wsl": 0
+  },
+  {
+    "file": "template",
+    "character": "Template",
+    "id": 0,
+    "type": 0,
+    "frames": 144,
+    "wsl": 0
+  },
+  {
+    "file": "weapon0",
+    "character": "weapon0",
+    "id": 100,
+    "type": 1,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "weapon1",
+    "character": "weapon1",
+    "id": 150,
+    "type": 2,
+    "frames": 10,
+    "wsl": 0
+  },
+  {
+    "file": "weapon10",
+    "character": "weapon10",
+    "id": 217,
+    "type": 2,
+    "frames": 10,
+    "wsl": 0
+  },
+  {
+    "file": "weapon11",
+    "character": "weapon11",
+    "id": 218,
+    "type": 2,
+    "frames": 10,
+    "wsl": 0
+  },
+  {
+    "file": "weapon2",
+    "character": "weapon2",
+    "id": 101,
+    "type": 1,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "weapon3",
+    "character": "weapon3",
+    "id": 151,
+    "type": 2,
+    "frames": 10,
+    "wsl": 0
+  },
+  {
+    "file": "weapon4",
+    "character": "weapon4",
+    "id": 120,
+    "type": 1,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "weapon5",
+    "character": "weapon5",
+    "id": 121,
+    "type": 4,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "weapon6",
+    "character": "weapon6",
+    "id": 122,
+    "type": 6,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "weapon7",
+    "character": "weapon7",
+    "id": 213,
+    "type": 1,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "weapon8",
+    "character": "weapon8",
+    "id": 123,
+    "type": 6,
+    "frames": 57,
+    "wsl": 0
+  },
+  {
+    "file": "weapon9",
+    "character": "weapon9",
+    "id": 124,
+    "type": 1,
+    "frames": 57,
+    "wsl": 4
+  },
+  {
+    "file": "woody",
+    "character": "Woody",
+    "id": 10,
+    "type": 0,
+    "frames": 224,
+    "wsl": 0
+  },
+  {
+    "file": "woody_ball",
+    "character": "woody_ball",
+    "id": 206,
+    "type": 3,
+    "frames": 30,
+    "wsl": 0
+  }
+]

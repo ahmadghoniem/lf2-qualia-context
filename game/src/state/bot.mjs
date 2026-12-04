@@ -1,0 +1,51 @@
+
+import { framesFor } from '../lf2data/tables.mjs';
+
+export const BOT = {
+  X_DEADZONE: 6,
+  Z_DEADZONE: 3,
+
+  HIT_Z: 16,
+  AIM_MIN_Z: 9,
+  AIM_MAX_Z: 13,
+  ON_LINE_Z: 4,
+
+  DODGE_X: 150,
+  DODGE_Z: 25,
+
+  RANGED_MIN_X: 100,
+  MID_X: 160,
+
+  BLOCK_COMMIT_FRAMES: 10,
+  BLOCK_REST_FRAMES: 8,
+};
+
+export const meleeReach = (profile) => {
+  const best = profile?.bestMelee?.hitReach ?? profile?.bestMelee?.reach;
+  const basic = profile?.basicAttack?.kind === 'melee' ? profile.basicAttack.reach : null;
+  return Math.max(best ?? 0, basic ?? 0);
+};
+
+export const attackReach = (profile, t) => {
+  const basic = profile?.basicAttack;
+  if (basic?.kind !== 'melee') return meleeReach(profile);
+  const superPunch = profile.moves?.find((m) => m.name === 'super_punch' && m.input === 'a');
+  const opened = t && framesFor(t.id)?.[t.frame]?.itr?.some((i) => i.kind === 6);
+  return superPunch && opened ? superPunch.reach : basic.reach;
+};
+
+const STANDOFF_X = BOT.RANGED_MIN_X + 50;
+
+export const PRESS_EVERY = 2;
+
+const SHOT_REACH_SHARE = 0.6;
+
+export function standoffOf(profile) {
+  if (!profile?.hasRanged) return 0;
+  const reach = profile.basicAttack?.kind === 'ranged' ? profile.basicAttack.range : null;
+  return reach ? Math.max(STANDOFF_X, Math.round(reach * SHOT_REACH_SHARE)) : STANDOFF_X;
+}
+
+export const DASH_MIN_GAP = 120;
+
+export const RUN_OUT_MAX_X = BOT.MID_X;
